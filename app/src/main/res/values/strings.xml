@@ -8,7 +8,12 @@
     <string name="stop_overlay">Stop overlay</string>
     <string name="allow_permission">Allow permission</string>
     <string name="open_overlay_settings">Open overlay settings</string>
-    <string name="battery_percent">%1$d%% battery</string>
+    <string name="phone_permission_needed">Phone permission is needed to show live signal strength</string>
+    <string name="allow_phone_permission">Allow phone permission</string>
+    <string name="overlay_description">Cellular signal, %2$s, battery %1$d percent</string>
+    <string name="network_unavailable">No network</string>
+    <string name="wifi">Wi-Fi</string>
+    <string name="cellular_4g">4G</string>
     <string name="notification_channel_name">Status overlay</string>
     <string name="notification_channel_description">Keeps the status overlay running</string>
     <string name="notification_text">Tap to open Status Overlay</string>

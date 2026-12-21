@@ -26,6 +26,15 @@ class MainActivity : AppCompatActivity() {
         registerForActivityResult(ActivityResultContracts.RequestPermission()) {
             tryStartOverlay()
         }
+    private val phoneStatePermissionLauncher =
+        registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+            if (granted) {
+                requestNotificationPermissionOrStart()
+            } else {
+                statusText.text = getString(R.string.phone_permission_needed)
+                updateUi()
+            }
+        }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -44,7 +53,11 @@ class MainActivity : AppCompatActivity() {
         }
 
         findViewById<Button>(R.id.permissionButton).setOnClickListener {
-            openOverlayPermissionSettings()
+            if (Settings.canDrawOverlays(this)) {
+                requestPermissionsAndStart()
+            } else {
+                openOverlayPermissionSettings()
+            }
         }
     }
 
@@ -59,6 +72,17 @@ class MainActivity : AppCompatActivity() {
             return
         }
 
+        if (ContextCompat.checkSelfPermission(this, Manifest.permission.READ_PHONE_STATE) !=
+            PackageManager.PERMISSION_GRANTED
+        ) {
+            phoneStatePermissionLauncher.launch(Manifest.permission.READ_PHONE_STATE)
+            return
+        }
+
+        requestNotificationPermissionOrStart()
+    }
+
+    private fun requestNotificationPermissionOrStart() {
         if (Build.VERSION.SDK_INT >= 33 &&
             ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS) !=
             PackageManager.PERMISSION_GRANTED
@@ -70,7 +94,10 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun tryStartOverlay() {
-        if (!Settings.canDrawOverlays(this)) {
+        if (!Settings.canDrawOverlays(this) ||
+            ContextCompat.checkSelfPermission(this, Manifest.permission.READ_PHONE_STATE) !=
+            PackageManager.PERMISSION_GRANTED
+        ) {
             updateUi()
             return
         }
@@ -91,14 +118,27 @@ class MainActivity : AppCompatActivity() {
 
     private fun updateUi() {
         val overlayAllowed = Settings.canDrawOverlays(this)
-        findViewById<Button>(R.id.permissionButton).isEnabled = !overlayAllowed
+        val phonePermissionGranted =
+            ContextCompat.checkSelfPermission(this, Manifest.permission.READ_PHONE_STATE) ==
+                PackageManager.PERMISSION_GRANTED
+        val permissionButton = findViewById<Button>(R.id.permissionButton)
+        permissionButton.isEnabled = !OverlayService.isRunning &&
+            (!overlayAllowed || !phonePermissionGranted)
+        permissionButton.text = when {
+            !overlayAllowed -> getString(R.string.open_overlay_settings)
+            !phonePermissionGranted -> getString(R.string.allow_phone_permission)
+            else -> getString(R.string.open_overlay_settings)
+        }
 
         if (OverlayService.isRunning) {
             statusText.text = getString(R.string.status_active)
             toggleButton.text = getString(R.string.stop_overlay)
         } else if (!overlayAllowed) {
             statusText.text = getString(R.string.status_permission_needed)
-            toggleButton.text = getString(R.string.allow_permission)
+            toggleButton.text = getString(R.string.start_overlay)
+        } else if (!phonePermissionGranted) {
+            statusText.text = getString(R.string.phone_permission_needed)
+            toggleButton.text = getString(R.string.start_overlay)
         } else {
             statusText.text = getString(R.string.status_ready)
             toggleButton.text = getString(R.string.start_overlay)

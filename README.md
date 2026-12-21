@@ -1,8 +1,8 @@
 # Status Overlay
 
-A native Android app that displays a draggable status pill over other apps with the current time and battery level.
+A native Android app that displays a draggable status pill over other apps with live cellular signal bars, Wi-Fi or 4G, and a battery gauge. The battery percentage appears inside the outline; while charging, its colored fill animates and a single lightning bolt appears.
 
-The app requires **Draw over other apps** permission. It also requests notification permission on Android 13 and newer because the overlay runs as a foreground service.
+The app requires **Draw over other apps** and **Phone** permissions to display the overlay and read live cellular signal strength. It also requests notification permission on Android 13 and newer because the overlay runs as a foreground service.
 
 ## Package
 
