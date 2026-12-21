@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Status Overlay</string>
+    <string name="status_ready">Ready to show your status overlay</string>
+    <string name="status_active">Status overlay is active</string>
+    <string name="status_permission_needed">Display-over-other-apps permission is required</string>
+    <string name="start_overlay">Start overlay</string>
+    <string name="stop_overlay">Stop overlay</string>
+    <string name="allow_permission">Allow permission</string>
+    <string name="open_overlay_settings">Open overlay settings</string>
+    <string name="battery_percent">%1$d%% battery</string>
+    <string name="notification_channel_name">Status overlay</string>
+    <string name="notification_channel_description">Keeps the status overlay running</string>
+    <string name="notification_text">Tap to open Status Overlay</string>
+</resources>
