@@ -82,8 +82,8 @@ class StatusOverlayView @JvmOverloads constructor(
 
     override fun onMeasure(widthMeasureSpec: Int, heightMeasureSpec: Int) {
         setMeasuredDimension(
-            resolveSize(widthPx, widthMeasureSpec),
-            resolveSize(heightPx, heightMeasureSpec)
+            resolveSize(widthPx.toInt(), widthMeasureSpec),
+            resolveSize(heightPx.toInt(), heightMeasureSpec)
         )
     }
 
